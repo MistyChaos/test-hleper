@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Android 12+ system splash screen: blue brand background with the app mark. -->
+    <style name="Theme.YukaoXingce" parent="Theme.YukaoXingce.Base">
+        <item name="android:windowSplashScreenBackground">@color/brand_blue</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/brand_blue</item>
+        <item name="android:windowSplashScreenAnimationDuration">200</item>
+    </style>
+
+</resources>

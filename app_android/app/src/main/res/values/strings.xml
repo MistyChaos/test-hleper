@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">豫考</string>
+    <string name="error_title">页面加载失败</string>
+    <string name="error_message">未能加载本地页面。请确认 assets/www/index.html 已随应用打包。</string>
+    <string name="retry">重新加载</string>
+</resources>

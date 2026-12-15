@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-direction="gong">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6F1">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="豫考：考公（河南省考行测、申论）与考研（政治、英语）双方向离线备考 App，完全离线，数据仅保存在本机。">
+  <title>豫考 · 考公考研离线题库</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='13' fill='%231B2430'/%3E%3Ctext x='23' y='31' text-anchor='middle' font-family='SimSun,serif' font-weight='700' font-size='23' fill='%23fff'%3E%E8%B1%AB%3C/text%3E%3Cpath d='M9 36h6.4v8.6l-3.2-2-3.2 2z' fill='%23E5532A'/%3E%3Cpath d='M32.6 36H39v8.6l-3.2-2-3.2 2z' fill='%231E9BE9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="core/tokens.css">
+  <link rel="stylesheet" href="core/base.css">
+  <link rel="stylesheet" href="core/components.css">
+  <link rel="stylesheet" href="gong/gong.css">
+  <link rel="stylesheet" href="kao/kao.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript>
+    <div class="noscript">请开启 JavaScript 后使用豫考。</div>
+  </noscript>
+
+  <!-- 考公数据（保持原样，缺失时行测显示友好 fatal 页） -->
+  <script src="data/question-bank.js"></script>
+  <script src="data/shenlun-bank.js"></script>
+
+  <!-- 考研数据 -->
+  <script src="data/kao-politics.js"></script>
+  <script src="data/kao-vocab.js"></script>
+  <script src="data/kao-readings.js"></script>
+  <script src="data/kao-writing.js"></script>
+
+  <script src="core/core.js"></script>
+  <script src="gong/gong.js"></script>
+  <!-- 考研模块占位；集成时用 kao_v2/kao.js 覆盖 -->
+  <script src="kao/kao.js"></script>
+</body>
+</html>

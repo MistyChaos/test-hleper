@@ -1,0 +1,38 @@
+/* 豫考 V2.0 · 共享主题变量（两方向共用；由主协调者创建，两套界面均引用此文件） */
+:root {
+  --ink: #1B2430;
+  --ink-2: #4D5A6B;
+  --muted: #8B96A6;
+  --line: #E9EDF2;
+  --surface: #FFFFFF;
+  --success: #1F9D63;
+  --danger: #D64545;
+  --warning: #D98A1F;
+  --highlight: #FFE7A3;
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-sheet: 22px;
+  --page-pad: 16px;
+  --tap: 48px;
+  --dur: 170ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+  --font-num: "DIN Alternate", "Bahnschrift", "SF Mono", "Roboto Mono", Consolas, monospace;
+}
+html[data-direction="gong"] {
+  --primary: #E5532A;
+  --primary-strong: #C23E18;
+  --primary-soft: #FFF1EB;
+  --primary-tint: #FFDCD0;
+  --bg: #FAF6F1;
+  --accent: #F2B13C;
+}
+html[data-direction="kao"] {
+  --primary: #1E9BE9;
+  --primary-strong: #0A74BD;
+  --primary-soft: #EAF6FE;
+  --primary-tint: #CDEBFC;
+  --bg: #F3F9FE;
+  --accent: #16324F;
+}

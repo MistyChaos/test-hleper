@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_blue">#1B2430</color>
+    <color name="brand_blue_light">#26364A</color>
+    <color name="brand_orange">#E5532A</color>
+    <color name="brand_orange_light">#F2A15C</color>
+    <color name="brand_sky">#1E9BE9</color>
+    <color name="brand_blue_pale">#F3F9FE</color>
+    <color name="ic_launcher_bg">#1B2430</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="text_primary">#1B2430</color>
+    <color name="text_secondary">#4D5A6B</color>
+</resources>

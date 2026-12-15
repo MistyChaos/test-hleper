@@ -1,0 +1,81 @@
+# ============================================================
+# 考试助手 · 仅代码仓库 .gitignore
+# 原则：题库、答案、解析、词汇、阅读文章、音频、配图、原始资料、
+#       构建产物、截图、第三方下载内容 一律不纳入版本库。
+# 仓库只保留：前端 / 安卓源码、构建与校验脚本、设计文档。
+# ============================================================
+
+# ---------- 全局 ----------
+*.apk
+*.log
+*.out
+*.zip
+*.docx
+*.pdf
+node_modules/
+**/node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# ---------- 运行时数据（题库 / 配图 / 音频 / 示例数据 / 截图 / 本地 profile）----------
+/app_v2/data/
+/app_v2/figures/
+/app_v2/audio/
+/app_v2/qa/screens/
+/app_v2/qa/screens_*/
+/app_v2/qa/edge-profile*/
+/app_v2/qa/qa/
+/app_v2/qa/*.png
+
+/kao_v2/data/
+/kao_v2/qa/screens/
+/kao_v2/qa/edge-profile*/
+/kao_v2/qa/*.png
+
+# 旧版 v1.1 前端（已被 app_v2 取代）、暂存/联调临时目录、旧版 HTML 与提取文本
+/app_web/
+/release_work/
+/integration/screens/
+/integration/icons/png/
+/integration/edge-profile*/
+/docx_2026_extract.txt
+/河南省考行测_整卷模考.html
+/河南省考行测_青橙练习.html
+# build_full 的 items_*.py 内嵌题目内容，整体不纳入
+/build_full/
+
+# ---------- 安卓：只保留工程源码 ----------
+/app_android/.gradle/
+/app_android/.idea/
+/app_android/build/
+/app_android/app/build/
+/app_android/local.properties
+# 打包进 APK 的运行时数据（由 app_v2 同步而来，含题库/音频/配图）
+/app_android/app/src/main/assets/www/
+/app_android/*.apk
+
+# ---------- 资料构建目录：只保留纯代码脚本 ----------
+# 考研政治：保留 build/check/validate/report 脚本与编写规范；数据、题源、分片、复核记录、修订脚本不入库
+/kao_build/politics/output/
+/kao_build/politics/tools/data/
+/kao_build/politics/tools/raw/
+/kao_build/politics/tools/review/
+/kao_build/politics/tools/shards/
+/kao_build/politics/tools/dedupe.js
+
+# 考研英语：保留构建/校验/音频转码脚本；词库产物、WAV 草稿、外部下载、人工词条、选题大纲不入库
+/kao_build/english/output/
+/kao_build/english/work/
+/kao_build/english/downloads/
+/kao_build/english/tools/vocab_manual.py
+/kao_build/english/tools/gen_reading_plan.py
+
+# 行测 / 申论：保留解析、构建、校验脚本；原始文档、工作目录、题库产物、手写模板不入库
+/qb_build/source/
+/qb_build/work/
+/qb_build/output/
+/sl_build/source/
+/sl_build/work/
+/sl_build/output/
+/sl_build/templates/
