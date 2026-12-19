@@ -1947,10 +1947,10 @@
       histHtml = '<div class="k-card k-hist-empty">暂无考试记录，完成一套真题后会显示在这里。</div>';
     }
     var body = seg
-      + '<div class="k-sec-head"><h2 class="k-sec-title">历年真题（选择题）</h2><span class="k-sec-more">2026 → 2022</span></div>'
-      + '<p class="k-page-desc">近 5 年真题选择题，每套 33 题（单选 16 + 多选 17），满分 50 分。可选限时 60 分钟或不限时，交卷后统一判分并生成报告。</p>'
+      + '<div class="k-sec-head"><h2 class="k-sec-title">历年真题（选择题）</h2><span class="k-sec-more">2027 → 2022</span></div>'
+      + '<p class="k-page-desc">近 ' + data.papers.length + ' 年真题选择题，每套 33 题（单选 16 + 多选 17），满分 50 分。可选限时 60 分钟或不限时，交卷后统一判分并生成报告。</p>'
       + cards
-      + (data.papers.length < 5 ? '<p class="k-demo-tip">当前为 DEMO 数据，仅含 ' + data.papers.length + " 套示例卷；正式题库包含 2026–2022 共 5 套真题。</p>" : "")
+      + (data.papers.length < 6 ? '<p class="k-demo-tip">当前为 DEMO 数据，仅含 ' + data.papers.length + " 套示例卷；正式题库包含 2027–2022 共 6 套真题。</p>" : "")
       + '<div class="k-sec-head"><h2 class="k-sec-title">考试记录</h2><span class="k-sec-more">' + hist.length + " 次</span></div>"
       + histHtml;
     return pageHtml("papers", top, body, { tabs: true, tab: "politics" });

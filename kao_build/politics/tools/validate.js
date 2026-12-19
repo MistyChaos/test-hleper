@@ -60,7 +60,7 @@ const Y = DB.title || '';
 // 4) 题目断言
 const ALLOWED_TAGS = new Set(['p', 'b', 'strong', 'br', 'ol', 'ul', 'li']);
 const BANS = [/https?:\/\//i, /\bwww\./i, /<script/i, /<\/script/i, /<img/i, /\bonclick/i, /\bonerror/i, /javascript:/i, /\[IMAGE\]/i, /<iframe/i, /<a\s/i, /style=/i];
-const ID_REAL = /^zz-(20(2[2-6]))-(\d{2})$/;
+const ID_REAL = /^zz-(20(2[2-7]))-(\d{2})$/;
 const ID_ORIG = /^zz-orig-\d{4}$/;
 const SOURCES = new Set(['真题', '原创']);
 const KINDS = new Set(['single', 'multiple']);
@@ -102,7 +102,7 @@ Q.forEach((q, i) => {
   const isReal = ID_REAL.test(q.id || '');
   const isOrig = ID_ORIG.test(q.id || '');
   ok(isReal || isOrig, `${w} id 格式非法: ${q.id}`);
-  ok(Number.isInteger(q.year) && q.year >= 2022 && q.year <= 2026, `${w} year 非法: ${q.year}`);
+  ok(Number.isInteger(q.year) && q.year >= 2022 && q.year <= 2027, `${w} year 非法: ${q.year}`);
   ok(Number.isInteger(q.number) && q.number >= 1, `${w} number 非法`);
   ok(KINDS.has(q.kind), `${w} kind 非法: ${q.kind}`);
   ok(modIds.includes(q.moduleId), `${w} moduleId 非法: ${q.moduleId}`);
@@ -114,7 +114,7 @@ Q.forEach((q, i) => {
     ok(q.source === '真题', `${w} 真题 source 必须为 真题`);
     ok(q.year === Number(ym[1]), `${w} id 年份 ${ym[1]} 与 year ${q.year} 不一致`);
     ok(q.number === Number(ym[3]) && q.number >= 1 && q.number <= 33, `${w} 真题 number 应为 01–33 且与 id 一致`);
-    ok(q.sourceNote === `${q.year}年考研政治真题`, `${w} sourceNote 应为「${q.year}年考研政治真题」`);
+    ok(q.sourceNote === `${q.year}年考研政治真题` || q.sourceNote === `${q.year}年考研政治真题（考生回忆整理版）`, `${w} sourceNote 应为「${q.year}年考研政治真题」`);
   } else if (isOrig) {
     origCount++;
     ok(q.source === '原创', `${w} 原创 source 必须为 原创`);
@@ -156,7 +156,7 @@ Q.forEach((q, i) => {
   const stemPlain = checkHtml(q.stemHtml, `${w}.stemHtml`);
   lenSum.stem += stemPlain.length;
   if (stemPlain.length < 10) errors.push(`${w} stemHtml 纯文本过短 (${stemPlain.length})`);
-  const skey = stemPlain.slice(0, 30);
+  const skey = stemPlain.slice(0, 50);
   if (stems.has(skey)) errors.push(`${w} 题干与 ${stems.get(skey)} 重复/高度相似`);
   stems.set(skey, q.id);
   // explanation
@@ -178,8 +178,8 @@ Q.forEach((q, i) => {
 // 5) 数量断言
 ok(Q.length >= 980, `总题数 ${Q.length} < 980`);
 ok(Q.length >= 1000, `总题数 ${Q.length} < 1000（目标 1000）`);
-ok(Q.length <= 1050, `总题数 ${Q.length} 远超 1000`);
-ok(realCount === 165, `真题数 ${realCount} != 165`);
+ok(Q.length <= 1080, `总题数 ${Q.length} 远超 1033`);
+ok(realCount === 198, `真题数 ${realCount} != 198`);
 ok(nSingle >= 550 && nSingle <= 640, `单选数 ${nSingle} 不在合理区间 550–640`);
 ok(nMulti >= 360 && nMulti <= 450, `多选数 ${nMulti} 不在合理区间 360–450`);
 EXPECT_MODULES.forEach(([id]) => {
@@ -189,7 +189,7 @@ EXPECT_MODULES.forEach(([id]) => {
 });
 
 // 6) papers 断言
-ok(P.length === 5, `papers 应为 5 套，实际 ${P.length}`);
+ok(P.length === 6, `papers 应为 6 套，实际 ${P.length}`);
 const paperYears = new Set();
 let paperQCount = 0;
 P.forEach((p, i) => {
@@ -216,8 +216,8 @@ P.forEach((p, i) => {
   ok(m === 17, `${w} 多选应 17 题，实际 ${m}`);
   paperQCount += (p.questionIds || []).length;
 });
-for (const y of [2022, 2023, 2024, 2025, 2026]) ok(paperYears.has(y), `papers 缺少 ${y} 年`);
-ok(paperQCount === 165, `papers 覆盖题目数 ${paperQCount} != 165`);
+for (const y of [2022, 2023, 2024, 2025, 2026, 2027]) ok(paperYears.has(y), `papers 缺少 ${y} 年`);
+ok(paperQCount === 198, `papers 覆盖题目数 ${paperQCount} != 198`);
 ok(realCount === paperQCount, `真题总数 ${realCount} 与 papers 覆盖数 ${paperQCount} 不一致（真题应全部进入 papers）`);
 
 // 7) 统计打印

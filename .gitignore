@@ -79,3 +79,6 @@ Thumbs.db
 /sl_build/work/
 /sl_build/output/
 /sl_build/templates/
+
+# 2027 真题整理目录（含 PDF 原件、OCR 图像与 33 道真题数据/解析，属资料不进代码仓库）
+/kao_build/politics_2027/

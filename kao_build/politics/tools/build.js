@@ -1,5 +1,5 @@
 // 合并构建：node tools/build.js
-// 读取 data/real_2022..2026.json + data/batches.json + shards/<batch>.json
+// 读取 data/real_2022..2027.json + data/batches.json + shards/<batch>.json
 // 产出 output/kao-politics.json 与 output/kao-politics.js
 const fs = require('fs');
 const path = require('path');
@@ -17,7 +17,7 @@ const MODULES = [
   { id: 'shizheng', short: '时政', name: '形势与政策' }
 ];
 const MODULE_IDS = MODULES.map(m => m.id);
-const YEARS = [2022, 2023, 2024, 2025, 2026];
+const YEARS = [2022, 2023, 2024, 2025, 2026, 2027];
 
 function fail(msg) { console.error('构建失败: ' + msg); process.exit(1); }
 
@@ -95,8 +95,8 @@ for (const y of YEARS.slice().reverse()) {
 
 const db = {
   version: 1,
-  title: '考研政治选择题 1000 题',
-  disclaimer: '考研政治选择题由近年真题与原创模拟题整理编写，非官方原卷、非官方答案；仅供学习练习。',
+  title: '考研政治选择题 1033 题',
+  disclaimer: '考研政治选择题由近年真题（含 2027 年考生回忆整理版）与原创模拟题整理编写，非官方原卷、非官方答案；仅供学习练习。',
   modules: MODULES,
   questions: all,
   papers

@@ -231,3 +231,9 @@ node qa/qa-extra.js
 - 正式数据（来自 `kao_build/`）：`data/kao-politics.js`（1000 题：590 单选 / 410 多选；2022–2026 真题 165 + 原创 835；5 套真题卷）；`data/kao-vocab.js`（5530 词 / 111 List，高频 2000 带例句）；`data/kao-readings.js`（60 篇：简单 18 / 中等 24 / 较难 18）；`data/kao-writing.js`（4 组 26 模板）；`audio/`（5530 个 32kbps MP3，15.52 MB）。
 - 联调结果：`integration/qa_full.js`（真实数据全流程）→ `FULL_INTEGRATION_QA_PASS`；`qa/qa-main-merged.js`（合并后考公主流程回归，仅替换原“考研占位页”3 处断言为真实考研界面）→ `MAIN_QA_PASS`；无 console 报错、无异常、无外部请求、360/390/412 无横向溢出。
 - 安卓打包：`考试助手.apk` v2.0（versionCode 3，23,068,747 字节，SHA-256 `0d7e97dde6936e70ea9306d106be5a25ac5fa54c393f224c58a3e45a78b27310`），App 名「考试助手」，新品牌图标/启动图，仍无任何权限。
+
+### V2.1 更新记录（2026-12-19）
+
+- 新增 2027 年考研政治真题（选择题 33 题，考生回忆整理版，来源：用户提供 PDF，经去水印 OCR + 人工逐题校对；33 题答案逐题独立复核，与原卷答案一致）：`data/kao-politics.js` 扩为 **1033 题**（单选 606 / 多选 427；真题 198 = 2027–2022 共 6 套 ×33；原创 835），`papers` 6 套（`zz-2027` … `zz-2022`）。
+- `kao/kao.js`（与 `kao_v2/kao.js`）文案改为动态：真题页「近 N 年真题选择题」、年份副标题「2027 → 2022」、DEMO 提示阈值改为 `< 6` 套。
+- 重新打包 `豫考.apk` v2.1（versionCode 4，23,086,679 字节，SHA-256 `e04c13bf2ccfcaef933875f0f43d23e1f7979554efccb3e607cf62f21afed919`）；数据集构建与校验见 `kao_build/politics_2027/` 与 `kao_build/politics/tools/`。

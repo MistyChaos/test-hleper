@@ -2,11 +2,11 @@
 
 纯 Java、单 Activity、零第三方依赖（无 AndroidX、无 Kotlin 运行时）的离线 WebView 壳。
 加载 `file:///android_asset/www/index.html`，清单中不声明任何权限（包括 `INTERNET`）。
-**V2.0 已完成集成：双方向（考公橙红 / 考研天蓝）、4 Tab 新设计、考研题库（政治 1000 题 + 英语 5530 词/音频 + 阅读 60 篇 + 作文模板 26 个）全部打入 APK，当前工程中的 APK 就是最终版。**
+**V2.0 已完成集成：双方向（考公橙红 / 考研天蓝）、4 Tab 新设计、考研题库（政治 1033 题，含 2027 回忆整理版 + 英语 5530 词/音频 + 阅读 60 篇 + 作文模板 26 个）全部打入 APK，当前工程中的 APK 就是最终版。**
 
 - 包名：`com.yukao.xingce`
 - App 名：考试助手（v1.1 及以前为「考试助手行测」）
-- 版本：`2.0`（versionCode `3`；同签名可覆盖安装 v1.0 / v1.1，包名不变，本地数据自动迁移）
+- 版本：`2.1`（versionCode `4`；同签名可覆盖安装 v1.0 / v1.1 / v2.0，包名不变，本地数据自动迁移）
 - minSdk：`24`
 - compileSdk / targetSdk：`36`
 - 方向：竖屏；强制浅色（不跟随系统深色）
@@ -22,14 +22,14 @@
 | `C:\Users\32306\Desktop\national worker\app_android\app\build\outputs\apk\debug\app-debug.apk` | Gradle 原始构建产物（ASCII 路径，便于校验） |
 | `C:\Users\32306\Desktop\national worker\app_android\app\src\main\assets\www\` | 已集成正式前端、真实题库与配图 |
 
-APK 校验（v2.0 最终离线重建产物，2026-12-15 23:09）：
+APK 校验（v2.1 最终离线重建产物，2026-12-19）：
 
-- 大小：`23068747` 字节（约 22.0 MiB）
-- SHA-256：`0d7e97dde6936e70ea9306d106be5a25ac5fa54c393f224c58a3e45a78b27310`
+- 大小：`23086679` 字节（约 22.0 MiB）
+- SHA-256：`e04c13bf2ccfcaef933875f0f43d23e1f7979554efccb3e607cf62f21afed919`
 - 签名：Android Debug 证书，`apksigner verify` 通过，APK Signature Scheme v2
 - 证书 SHA-256：`3d3f623e8e68db9e2149045661cdf9992e20997e79354a52888e0705399e822f`
 - 合并清单权限数量：0
-- 包内 `assets/www`：5649 个文件 —— 行测 5 套 ×120 题（104 张图）+ 申论 9 套 ×38 题 + 政治 1000 题（5 套真题卷）+ 英语词库 5530 词（5530 个 MP3 音频）+ 阅读 60 篇 + 作文模板 26 个 + 5 份数据脚本 + 双主题前端代码
+- 包内 `assets/www`：5649 个文件 —— 行测 5 套 ×120 题（104 张图）+ 申论 9 套 ×38 题 + 政治 1033 题（2027–2022 共 6 套真题卷）+ 英语词库 5530 词（5530 个 MP3 音频）+ 阅读 60 篇 + 作文模板 26 个 + 5 份数据脚本 + 双主题前端代码
 
 ## 构建环境（本机实测）
 
@@ -117,7 +117,7 @@ export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"
 `aapt dump badging app-debug.apk`：
 
 ```
-package: name='com.yukao.xingce' versionCode='3' versionName='2.0'
+package: name='com.yukao.xingce' versionCode='4' versionName='2.1'
 compileSdkVersion='36' compileSdkVersionCodename='16'
 sdkVersion:'24'
 targetSdkVersion:'36'
